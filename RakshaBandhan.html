@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan my pyara Bhai! ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7e9f3;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            color: #e57373;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #888;
+            margin-bottom: 30px;
+            animation: fadeIn 2.5s ease-in-out;
+        }
+
+        /* Card Styling */
+        .card-container {
+            width: 300px;
+            height: 400px;
+            margin: 30px auto;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .card-cover {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #f06292, #d81b60);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.6s;
+            transform-origin: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .card-cover h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+        }
+
+        .card-cover.open {
+            transform: rotateY(-180deg);
+        }
+
+        .card-pages {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            transform: rotateY(0deg);
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .page {
+            display: none;
+            animation: fadePage 0.8s ease-in-out;
+        }
+        .page.active {
+            display: block;
+        }
+
+        .page h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+        }
+
+        .next-button {
+            background-color: #f06292;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            align-self: flex-end;
+        }
+
+        /* Rakhi Styling */
+        .rakhi-section {
+            margin: 40px auto;
+        }
+        .rakhi-box {
+            position: relative;
+            width: 250px;
+            height: 180px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .rakhi {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #f48fb1;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+        .rakhi-thread {
+            position: absolute;
+            top: 50%;
+            left: -120px;
+            width: 340px;
+            height: 10px;
+            background: linear-gradient(to right, #ffc107, #d81b60, #ffc107);
+            z-index: 0;
+        }
+        .rakhi-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ffeb3b;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        .rakhi-bead {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff5722;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .rakhi-bead:nth-child(3) { left: 15px; }
+        .rakhi-bead:nth-child(4) { left: 30px; }
+        .rakhi-bead:nth-child(5) { left: 45px; }
+        .rakhi-bead:nth-child(6) { right: 15px; }
+        .rakhi-bead:nth-child(7) { right: 30px; }
+        .rakhi-bead:nth-child(8) { right: 45px; }
+
+
+        .rakhi-message {
+            margin-top: 15px;
+            color: #d81b60;
+        }
+
+        /* Confetti effect */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Gift Section */
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            background: #ff8a80;
+            border-radius: 10px;
+            margin: 40px auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+        }
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+        .gift-box.open .gift-lid {
+            transform: rotateX(90deg);
+        }
+        .gift-lid {
+            width: 100%;
+            height: 30px;
+            background: #ff5252;
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            top: -30px;
+            left: 0;
+            transition: transform 0.5s ease-in-out;
+            transform-origin: bottom;
+        }
+        .gift-base {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .gift-text {
+            color: white;
+            font-weight: bold;
+        }
+
+        .gift-content {
+            display: none;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        .book-cover {
+            width: 150px;
+            height: auto;
+            border-radius: 5px;
+            margin: 15px 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        .download-btn {
+            display: inline-block;
+            background-color: #f06292;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        .download-btn:hover {
+            background-color: #d81b60;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadePage {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="main-title">Happy Rakhi mera bacha, Love You!</h1>
+        <p class="subtitle">May God bless you✨😇</p>
+
+        <div class="card-container">
+            <div class="card-cover" id="cardCover">
+                <h2>Rakhi Card 📖</h2>
+            </div>
+            <div class="card-pages" id="cardPages">
+                <div class="page" id="page1">
+                    <h2>Page 1</h2>
+                    <p>My Dearest Kutta</p>
+                    <p>On this special day, I want to thank you for always being there for me (waise rhta to nhi h fir bhi, as formality). You are the best (bakwas) brother a sister could ask for, my protector and my biggest supporter (jyada ho gya😏).</p>
+                </div>
+                <div class="page" id="page2">
+                    <h2>Page 2</h2>
+                    <p>I remember all our childhood memories, from fighting over a TV remote to sharing our deepest secrets. You always know how to make me laugh and feel safe (🙂 ye formality kya kya krwati h behen se).</p>
+                </div>
+                <div class="page" id="page3">
+                    <h2>Page 3</h2>
+                    <p>Today is a celebration of our unbreakable bond🥱. No matter where life takes us, I know you will always be by my side, and I love u suar 🐷</p>
+                </div>
+                <div class="page final-page" id="page4">
+                    <h2>Page 4</h2>
+                    <p>With all my love,</p>
+                    <p>Ur beautiful and sabse bestest sisters in the world, Aashi ans Shreya diii ❤️</p>
+                </div>
+                <button id="nextPageBtn" class="next-button">Next Page</button>
+            </div>
+        </div>
+
+        <div class="rakhi-section">
+            <div class="rakhi-box">
+                <div class="rakhi">
+                    <div class="rakhi-thread"></div>
+                    <div class="rakhi-center"></div>
+                    <div class="rakhi-bead"></div>
+                    <div class="rakhi-bead"></div>
+                    <div class="rakhi-bead"></div>
+                    <div class="rakhi-bead"></div>
+                    <div class="rakhi-bead"></div>
+                    <div class="rakhi-bead"></div>
+                    <div class="rakhi-bead"></div>
+                    <div class="rakhi-bead"></div>
+                </div>
+                <div class="confetti-container"></div>
+                <p class="rakhi-message">Tap the rakhi for a surprise!</p>
+            </div>
+        </div>
+
+        <div class="gift-box" id="giftBox">
+            <div class="gift-lid"></div>
+            <div class="gift-base">
+                <p class="gift-text">Open your gift!</p>
+            </div>
+        </div>
+        <div class="gift-content" id="giftContent">
+            <h3>Your Special Gift 🎁</h3>
+            <img src="https://www.fnp.ae/assets/images/custom/quotes/rakhi/quotes/dekh-bhai-1.jpg" alt="Tu kya socha? tere liye hoga😁" class="book-cover">
+            <p>"Tu kya socha? tere liye hoga😁??
+                Ab jyada smile na kro, and gift bhej do chup chap dono behno ko...UPI idhr kr dena😎😁"</p>
+            <a>Love You!❤️</a>
+        </div>
+    </div>
+
+    <audio id="confettiSound" src="confetti-sound.mp3"></audio>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Greeting Card Functionality
+            const cardCover = document.getElementById('cardCover');
+            const cardPages = document.getElementById('cardPages');
+            const nextPageBtn = document.getElementById('nextPageBtn');
+            const pages = cardPages.querySelectorAll('.page');
+            let currentPageIndex = 0;
+
+            // Initially hide all pages except the first one
+            pages.forEach((page, index) => {
+                if (index === 0) {
+                    page.classList.add('active');
+                } else {
+                    page.style.display = 'none';
+                }
+            });
+
+            cardCover.addEventListener('click', () => {
+                cardCover.style.transform = 'rotateY(-180deg)';
+                setTimeout(() => {
+                    cardCover.style.display = 'none';
+                    cardPages.style.display = 'flex';
+                    pages[0].style.display = 'block'; // Show the first page
+                }, 600);
+            });
+
+            nextPageBtn.addEventListener('click', () => {
+                if (currentPageIndex < pages.length - 1) {
+                    pages[currentPageIndex].style.display = 'none';
+                    currentPageIndex++;
+                    pages[currentPageIndex].style.display = 'block';
+                    pages[currentPageIndex].classList.add('active'); // Add active class for animation
+                } else {
+                    nextPageBtn.style.display = 'none'; // Hide button on the last page
+                }
+            });
+
+            // Rakhi and Confetti Functionality
+            const rakhi = document.querySelector('.rakhi');
+            const confettiContainer = document.querySelector('.confetti-container');
+            const confettiSound = document.getElementById('confettiSound');
+            
+            rakhi.addEventListener('click', () => {
+                // Trigger confetti
+                createConfetti();
+                confettiSound.play();
+            });
+
+            function createConfetti() {
+                const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.animationDuration = `${Math.random() * 2 + 3}s`;
+                    confetti.style.animationDelay = `${Math.random() * 2}s`;
+                    confettiContainer.appendChild(confetti);
+                }
+            }
+            // Confetti CSS is added dynamically
+            const confettiStyle = document.createElement('style');
+            confettiStyle.innerHTML = `.confetti { width: 10px; height: 10px; position: absolute; top: -10px; transform-origin: center; animation: confetti-fall linear infinite; }`;
+            document.head.appendChild(confettiStyle);
+
+
+            // Gift Box Functionality
+            const giftBox = document.getElementById('giftBox');
+            const giftContent = document.getElementById('giftContent');
+
+            giftBox.addEventListener('click', () => {
+                giftBox.classList.add('open');
+                setTimeout(() => {
+                    giftBox.style.display = 'none';
+                    giftContent.style.display = 'block';
+                }, 500);
+            });
+
+        });
+    </script>
+</body>
+</html>
